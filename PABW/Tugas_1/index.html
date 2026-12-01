@@ -48,7 +48,6 @@
     --garis: #2c3629;
     --bayang: 0 6px 22px rgba(0, 0, 0, .35);
   }
-}
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -549,6 +548,15 @@
   }
   #backToTop.show { opacity: 1; visibility: visible; }
   #backToTop:hover { background: #e6b454; transform: translateY(-2px); }
+  #btnInstall {
+    position: fixed; top: 155px; right: 20px; z-index: 60;
+    padding: 0 14px; height: 44px; border-radius: 22px; border: 0;
+    background: var(--emas); color: var(--hijau-pekat);
+    font-weight: 700; font-size: .9rem; cursor: pointer; box-shadow: var(--bayang);
+    display: none; align-items: center; justify-content: center;
+  }
+  #btnInstall.show { display: flex; }
+  #btnInstall:hover { background: #e6b454; transform: translateY(-1px); }
 
   /* ---- Booking ---- */
   #booking { padding: 72px 0 40px; background: var(--krem-2); }
@@ -833,6 +841,7 @@
 
 <button id="themeToggle" aria-label="Ubah tema gelap/terang">&#x1F319;</button>
 <button id="backToTop" aria-label="Kembali ke atas">&#x2B06;</button>
+<button id="btnInstall" aria-label="Instal aplikasi">Instal Aplikasi</button>
 
 <script>
 (function () {
@@ -1026,7 +1035,10 @@
       pesan += '- Jumlah orang: ' + (b.jml||'-') + '%0A';
       pesan += '- Total: Rp ' + (b.total||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
       var url = 'https://wa.me/?text=' + encodeURIComponent(pesan);
-      window.open(url, '_blank');
+      var opened = window.open(url, '_blank');
+      if (!opened) {
+        location.href = url;
+      }
     });
     hitung();
   })();
@@ -1038,16 +1050,24 @@
     var errEl = document.getElementById('weatherError');
     if (!tempEl) return;
     if (!API_KEY) { tempEl.textContent = '--°C'; descEl.textContent = 'Masukkan API key cuaca'; errEl.textContent = 'Widget cuaca memerlukan API key OpenWeatherMap.'; return; }
-    fetch('https://api.openweathermap.org/data/2.5/weather?q=Majalengka,ID&appid=' + API_KEY + '&units=metric&lang=id')
+    var controller = new AbortController();
+    var timeout = setTimeout(function(){ controller.abort(); }, 8000);
+    fetch('https://api.openweathermap.org/data/2.5/weather?q=Majalengka,ID&appid=' + API_KEY + '&units=metric&lang=id', { signal: controller.signal })
       .then(function(r){ return r.json(); })
       .then(function(d){
+        clearTimeout(timeout);
         tempEl.textContent = Math.round(d.main.temp) + '°C';
-        descEl.textContent = d.weather[0].description;
+        descEl.textContent = (d.weather && d.weather[0]) ? d.weather[0].description : '-';
       })
-      .catch(function(){
-        tempEl.textContent = '--°C';
-        descEl.textContent = 'Tidak dapat memuat cuaca';
-        errEl.textContent = 'Periksa koneksi internet atau coba lagi nanti.';
+      .catch(function(err){
+        clearTimeout(timeout);
+        if (err.name === 'AbortError') {
+          descEl.textContent = 'Waktu habis, coba lagi nanti.';
+        } else {
+          tempEl.textContent = '--°C';
+          descEl.textContent = 'Tidak dapat memuat cuaca';
+          errEl.textContent = 'Periksa koneksi internet atau coba lagi nanti.';
+        }
       });
   })();
   /* ---- PWA install + SW ---- */
@@ -1056,10 +1076,22 @@
       navigator.serviceWorker.register('./sw.js').catch(function(){});
     }
     let deferredPrompt;
+    var btnInstall = document.getElementById('btnInstall');
     window.addEventListener('beforeinstallprompt', function(e){
       e.preventDefault();
       deferredPrompt = e;
+      if (btnInstall) btnInstall.classList.add('show');
     });
+    if (btnInstall) {
+      btnInstall.addEventListener('click', function(){
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function(){
+          deferredPrompt = null;
+          if (btnInstall) btnInstall.classList.remove('show');
+        });
+      });
+    }
   })();
 })();
 

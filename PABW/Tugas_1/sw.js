@@ -12,7 +12,15 @@ const ASSETS = [
   './foto/poster-video-3.jpg'
 ];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+  e.waitUntil(
+    caches.open(CACHE).then(function(c) {
+      return Promise.all(ASSETS.map(function(url) {
+        return c.add(url).catch(function(err) {
+          console.warn('SW: gagal cache', url, err);
+        });
+      }));
+    })
+  );
 });
 self.addEventListener('fetch', e => {
   e.respondWith(
