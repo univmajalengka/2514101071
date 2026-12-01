@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="foto/pemandangan.jpg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f6b3a">
 <style>
   :root {
     --hijau: #2f6b3a;
@@ -1032,6 +1034,17 @@
         descEl.textContent = 'Tidak dapat memuat cuaca';
         errEl.textContent = 'Periksa koneksi internet atau coba lagi nanti.';
       });
+  })();
+  /* ---- PWA install + SW ---- */
+  (function pwa(){
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    }
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', function(e){
+      e.preventDefault();
+      deferredPrompt = e;
+    });
   })();
 })();
 
