@@ -830,9 +830,10 @@
   (function loadingScreen() {
     var screen = document.getElementById('loading-screen');
     var fill = document.getElementById('loading-bar-fill');
+    if (!screen || !fill) return;
     var loaded = false, timed = false;
     function hide() {
-      if (loaded && timed) { screen.classList.add('hidden'); }
+      if (loaded || timed) { screen.classList.add('hidden'); }
     }
     window.addEventListener('load', function(){ loaded = true; hide(); });
     setTimeout(function(){ timed = true; hide(); }, 2500);
