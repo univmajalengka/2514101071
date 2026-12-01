@@ -561,6 +561,14 @@
   .btn-whatsapp:hover { background: #20ba5d; transform: translateY(-1px); }
   .btn-whatsapp:active { transform: scale(.98); }
   .booking-note { font-size: .85rem; color: var(--redup); margin-top: 12px; text-align: center; }
+
+  /* ---- Widget Cuaca ---- */
+  #weatherWidget { background: var(--kartu); border: 1px solid var(--garis); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--bayang); text-align: center; }
+  #weatherWidget h3 { margin: 0 0 10px; color: var(--hijau-tua); font-size: 1rem; }
+  .weather-main { font-size: 2.2rem; font-weight: 800; color: var(--tinta); }
+  .weather-desc { font-size: .9rem; color: var(--redup); text-transform: capitalize; margin-bottom: 8px; }
+  .weather-error { font-size: .85rem; color: #c0392b; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -772,6 +780,12 @@
         <a class="btn btn-hijau"
            href="https://www.google.com/maps/search/?api=1&query=Terasering+Panyaweuyan+Majalengka"
            target="_blank" rel="noopener">Buka di Google Maps</a>
+        <div id="weatherWidget">
+          <h3>Cuaca Majalengka</h3>
+          <div class="weather-main" id="weatherTemp">--°C</div>
+          <div class="weather-desc" id="weatherDesc">Memuat...</div>
+          <div class="weather-error" id="weatherError"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -998,6 +1012,26 @@
       window.open(url, '_blank');
     });
     hitung();
+  })();
+  /* ---- Widget Cuaca ---- */
+  (function weather(){
+    var API_KEY = ''; // isi dengan OpenWeatherMap API key jika ada
+    var tempEl = document.getElementById('weatherTemp');
+    var descEl = document.getElementById('weatherDesc');
+    var errEl = document.getElementById('weatherError');
+    if (!tempEl) return;
+    if (!API_KEY) { tempEl.textContent = '--°C'; descEl.textContent = 'Masukkan API key cuaca'; errEl.textContent = 'Widget cuaca memerlukan API key OpenWeatherMap.'; return; }
+    fetch('https://api.openweathermap.org/data/2.5/weather?q=Majalengka,ID&appid=' + API_KEY + '&units=metric&lang=id')
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        tempEl.textContent = Math.round(d.main.temp) + '°C';
+        descEl.textContent = d.weather[0].description;
+      })
+      .catch(function(){
+        tempEl.textContent = '--°C';
+        descEl.textContent = 'Tidak dapat memuat cuaca';
+        errEl.textContent = 'Periksa koneksi internet atau coba lagi nanti.';
+      });
   })();
 })();
 
