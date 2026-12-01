@@ -532,6 +532,35 @@
   }
   #backToTop.show { opacity: 1; visibility: visible; }
   #backToTop:hover { background: #e6b454; transform: translateY(-2px); }
+
+  /* ---- Booking ---- */
+  #booking { padding: 72px 0 40px; background: var(--krem-2); }
+  .booking-wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: start; }
+  @media (max-width: 768px){ .booking-wrap{ grid-template-columns: 1fr; } }
+  .booking-form { background: var(--kartu); border: 1px solid var(--garis);
+    border-radius: var(--radius); padding: 26px 24px; box-shadow: var(--bayang); }
+  .booking-form h3 { color: var(--hijau-tua); font-size: 1.15rem; margin-bottom: 18px; }
+  .booking-form .form-group { margin-bottom: 16px; }
+  .booking-form label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 6px; color: var(--tinta); }
+  .booking-form select, .booking-form input[type="date"], .booking-form input[type="number"] {
+    width: 100%; padding: 10px 14px; border: 1px solid var(--garis); border-radius: var(--radius-kecil);
+    background: var(--krem); color: var(--tinta); font-family: inherit; font-size: .95rem;
+  }
+  .booking-form select:focus, .booking-form input:focus { outline: 2px solid var(--emas); border-color: transparent; }
+  .booking-total { font-size: 1.25rem; font-weight: 800; color: var(--emas-gelap); margin-top: 10px; }
+  .booking-summary { background: var(--kartu); border: 1px solid var(--garis); border-radius: var(--radius);
+    padding: 26px 24px; box-shadow: var(--bayang); position: sticky; top: 100px; }
+  .booking-summary h3 { color: var(--hijau-tua); font-size: 1.15rem; margin-bottom: 16px; }
+  .summary-item { display: flex; justify-content: space-between; font-size: .95rem; color: var(--tinta); padding: 8px 0; border-bottom: 1px solid var(--garis); }
+  .summary-item:last-child { border: 0; }
+  .summary-total { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--garis);
+    font-size: 1.1rem; font-weight: 800; color: var(--emas-gelap); }
+  .btn-whatsapp { width: 100%; background: #25d366; color: #fff; border: 0; padding: 14px;
+    border-radius: var(--radius-kecil); font-weight: 800; font-size: 1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; }
+  .btn-whatsapp:hover { background: #20ba5d; transform: translateY(-1px); }
+  .btn-whatsapp:active { transform: scale(.98); }
+  .booking-note { font-size: .85rem; color: var(--redup); margin-top: 12px; text-align: center; }
 </style>
 </head>
 <body>
@@ -679,6 +708,44 @@
           <span class="harga">Rp 150.000 / orang</span>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- ===== Pemesanan ===== -->
+  <section class="blok wadah" id="booking">
+    <h2>Pesan Paket Wisata</h2>
+    <div class="booking-wrap">
+      <div class="booking-form">
+        <h3>Form Pemesanan</h3>
+        <div class="form-group">
+          <label for="paketSelect">Pilih Paket</label>
+          <select id="paketSelect">
+            <option value="Paket Santai Keluarga|75000">Paket Santai Keluarga — Rp 75.000 / orang</option>
+            <option value="Paket Sunrise Trekking|120000">Paket Sunrise Trekking — Rp 120.000 / orang</option>
+            <option value="Paket Fotografi &amp; Kuliner|150000">Paket Fotografi &amp; Kuliner — Rp 150.000 / orang</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="tanggalKunjung">Tanggal Kunjungan</label>
+          <input type="date" id="tanggalKunjung" required>
+        </div>
+        <div class="form-group">
+          <label for="jumlahOrang">Jumlah Orang</label>
+          <input type="number" id="jumlahOrang" min="1" max="20" value="1" required>
+        </div>
+        <div class="booking-total">Total: <span id="totalHarga">Rp 75.000</span></div>
+        <button class="btn-whatsapp" id="btnWhatsApp">
+          &#x1F4E0; Konfirmasi via WhatsApp
+        </button>
+        <p class="booking-note">Data pesanan disimpan sementara di perangkat kamu.</p>
+      </div>
+      <div class="booking-summary">
+        <h3>Ringkasan Pesanan</h3>
+        <div class="summary-item"><span>Paket</span><span id="summaryPaket">-</span></div>
+        <div class="summary-item"><span>Tanggal</span><span id="summaryTanggal">-</span></div>
+        <div class="summary-item"><span>Jumlah Orang</span><span id="summaryOrang">-</span></div>
+        <div class="summary-total"><span>Total Bayar</span><span id="summaryTotal">Rp 0</span></div>
+      </div>
     </div>
   </section>
 
@@ -889,6 +956,48 @@
       btn.classList.toggle('show', window.scrollY > 400);
     });
     btn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  })();
+  /* ---- Pemesanan Paket ---- */
+  (function booking(){
+    var paketSelect = document.getElementById('paketSelect');
+    var tanggalInput = document.getElementById('tanggalKunjung');
+    var jumlahInput = document.getElementById('jumlahOrang');
+    var totalEl = document.getElementById('totalHarga');
+    var summaryPaket = document.getElementById('summaryPaket');
+    var summaryTanggal = document.getElementById('summaryTanggal');
+    var summaryOrang = document.getElementById('summaryOrang');
+    var summaryTotal = document.getElementById('summaryTotal');
+    var btnWa = document.getElementById('btnWhatsApp');
+
+    function formatRp(n){ return 'Rp ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+
+    function hitung(){
+      var val = paketSelect.value.split('|');
+      var nama = val[0], harga = parseInt(val[1]);
+      var jml = parseInt(jumlahInput.value) || 1;
+      var total = harga * jml;
+      totalEl.textContent = formatRp(total);
+      summaryPaket.textContent = nama;
+      summaryTanggal.textContent = tanggalInput.value || '-';
+      summaryOrang.textContent = jml + ' orang';
+      summaryTotal.textContent = formatRp(total);
+      localStorage.setItem('booking', JSON.stringify({paket:nama, harga:harga, jml:jml, tgl:tanggalInput.value, total:total}));
+    }
+    [paketSelect, tanggalInput, jumlahInput].forEach(function(el){
+      el.addEventListener('change', hitung);
+      el.addEventListener('input', hitung);
+    });
+    btnWa.addEventListener('click', function(){
+      var b = JSON.parse(localStorage.getItem('booking') || '{}');
+      var pesan = 'Halo, saya ingin memesan paket wisata Terasering Panyaweuyan:%0A';
+      pesan += '- Paket: ' + (b.paket||'-') + '%0A';
+      pesan += '- Tanggal: ' + (b.tgl||'-') + '%0A';
+      pesan += '- Jumlah orang: ' + (b.jml||'-') + '%0A';
+      pesan += '- Total: Rp ' + (b.total||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+      var url = 'https://wa.me/?text=' + encodeURIComponent(pesan);
+      window.open(url, '_blank');
+    });
+    hitung();
   })();
 })();
 
