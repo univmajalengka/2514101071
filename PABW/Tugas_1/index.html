@@ -39,6 +39,16 @@
       --bayang: 0 6px 22px rgba(0, 0, 0, .35);
     }
   }
+  html.dark {
+    --krem: #12180f;
+    --krem-2: #1a2218;
+    --tinta: #e9efe6;
+    --redup: #a3b0a0;
+    --kartu: #1b231a;
+    --garis: #2c3629;
+    --bayang: 0 6px 22px rgba(0, 0, 0, .35);
+  }
+}
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -235,6 +245,7 @@
   @media (prefers-color-scheme: dark) {
     h2 { color: #bfe0c5; }
   }
+  html.dark h2 { color: #bfe0c5; }
   .petunjuk { color: var(--redup); font-size: .92rem; margin-top: 10px; }
 
   /* ---------- Galeri ---------- */
@@ -313,6 +324,7 @@
   }
   .video-note a { color: var(--hijau); font-weight: 600; }
   @media (prefers-color-scheme: dark) { .video-note a { color: #86c792; } }
+  html.dark .video-note a { color: #86c792; }
 
   /* ---------- Paket ---------- */
   .paket {
@@ -354,9 +366,11 @@
   }
   .kartu-body h3 { color: var(--hijau); font-size: 1.1rem; }
   @media (prefers-color-scheme: dark) { .kartu-body h3 { color: #86c792; } }
+  html.dark .kartu-body h3 { color: #86c792; }
   .kartu-body p { font-size: .93rem; color: var(--redup); flex: 1; }
   .harga { font-weight: 800; color: var(--emas-gelap); }
   @media (prefers-color-scheme: dark) { .harga { color: var(--emas); } }
+  html.dark .harga { color: var(--emas); }
 
   /* ---------- Lokasi ---------- */
   .lokasi-wrap {
@@ -387,6 +401,7 @@
   }
   .lokasi-info h3 { color: var(--hijau-tua); font-size: 1.05rem; }
   @media (prefers-color-scheme: dark) { .lokasi-info h3 { color: #bfe0c5; } }
+  html.dark .lokasi-info h3 { color: #bfe0c5; }
   .lokasi-info p { font-size: .94rem; color: var(--redup); }
   .lokasi-info .btn { align-self: flex-start; margin-top: auto; }
   .btn-hijau {
