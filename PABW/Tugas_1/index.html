@@ -511,6 +511,27 @@
     border-radius: 999px; overflow: hidden; }
   #loading-bar-fill { width: 0%; height: 100%; background: var(--emas);
     transition: width 0.3s ease; }
+
+  /* ---- Dark mode toggle + back-to-top ---- */
+  #themeToggle {
+    position: fixed; top: 100px; right: 20px; z-index: 60;
+    width: 44px; height: 44px; border-radius: 50%; border: 0;
+    background: var(--emas); color: var(--hijau-pekat);
+    font-size: 1.2rem; cursor: pointer; box-shadow: var(--bayang);
+    display: flex; align-items: center; justify-content: center;
+  }
+  #themeToggle:hover { background: #e6b454; transform: scale(1.05); }
+  #themeToggle.dark-mode { background: var(--hijau-tua); color: #fff; }
+  #backToTop {
+    position: fixed; bottom: 24px; right: 24px; z-index: 60;
+    width: 48px; height: 48px; border-radius: 50%; border: 0;
+    background: var(--emas); color: var(--hijau-pekat);
+    font-size: 1.3rem; cursor: pointer; box-shadow: var(--bayang);
+    opacity: 0; visibility: hidden; transition: all .3s ease;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #backToTop.show { opacity: 1; visibility: visible; }
+  #backToTop:hover { background: #e6b454; transform: translateY(-2px); }
 </style>
 </head>
 <body>
@@ -712,6 +733,9 @@
   <p style="margin-top:12px; font-size:.85rem; color:rgba(255,255,255,.7);">Memuat pesona wisata...</p>
 </div>
 
+<button id="themeToggle" aria-label="Ubah tema gelap/terang">&#x1F319;</button>
+<button id="backToTop" aria-label="Kembali ke atas">&#x2B06;</button>
+
 <script>
 (function () {
   var kurangGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -846,8 +870,27 @@
       if (p === 100) clearInterval(iv);
     }, 200);
   })();
+  /* ---- Dark mode toggle ---- */
+  (function themeToggle(){
+    var btn = document.getElementById('themeToggle');
+    var html = document.documentElement;
+    var saved = localStorage.getItem('theme');
+    if (saved === 'dark') { html.classList.add('dark'); btn.classList.add('dark-mode'); }
+    btn.addEventListener('click', function(){
+      var isDark = html.classList.toggle('dark');
+      btn.classList.toggle('dark-mode', isDark);
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  })();
+  /* ---- Back to top ---- */
+  (function backToTop(){
+    var btn = document.getElementById('backToTop');
+    window.addEventListener('scroll', function(){
+      btn.classList.toggle('show', window.scrollY > 400);
+    });
+    btn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  })();
 })();
-</script>
 
 </body>
 </html>
