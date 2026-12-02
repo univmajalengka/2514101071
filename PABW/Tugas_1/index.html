@@ -599,6 +599,56 @@
       transform: translateY(-1px);
     }
 
+    /* ---------- Testimoni ---------- */
+    .testimoni { padding: 72px 0 40px; background: var(--krem-2); }
+    .testimoni h2 { color: var(--hijau-tua); }
+    @media (prefers-color-scheme: dark) { .testimoni h2 { color: #bfe0c5; } }
+    .testimoni-form { background: var(--kartu); border: 1px solid var(--garis);
+      border-radius: var(--radius); padding: 24px; box-shadow: var(--bayang);
+      margin-bottom: 28px; }
+    .testimoni-form h3 { color: var(--hijau-tua); margin-top: 0; margin-bottom: 16px; font-size: 1.1rem; }
+    @media (prefers-color-scheme: dark) { .testimoni-form h3 { color: #bfe0c5; } }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 6px; color: var(--tinta); }
+    .form-group input[type="text"], .form-group textarea {
+      width: 100%; padding: 10px 14px; border: 1px solid var(--garis);
+      border-radius: var(--radius-kecil); background: var(--krem); color: var(--tinta);
+      font-family: inherit; font-size: .95rem; box-sizing: border-box;
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-group input:focus, .form-group textarea:focus { outline: 2px solid var(--emas); border-color: transparent; }
+    .bintang { display: flex; gap: 6px; font-size: 1.4rem; color: #d4af37; cursor: pointer; }
+    .bintang span { cursor: pointer; user-select: none; }
+    .bintang span.aktif, .bintang span:hover { color: #f5b301; }
+    .btn-simpan-tes { background: var(--emas); color: var(--hijau-pekat); border: 0;
+      padding: 12px 24px; border-radius: var(--radius-kecil); font-weight: 800;
+      font-size: .95rem; cursor: pointer; margin-top: 10px; }
+    .btn-simpan-tes:hover { background: #e6b454; transform: translateY(-1px); }
+    .testimoni-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .kartu-testimoni { background: var(--kartu); border: 1px solid var(--garis);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--bayang);
+      display: flex; flex-direction: column; gap: 12px; }
+    .tes-bintang { color: #d4af37; font-size: 1.2rem; margin-bottom: 4px; }
+    .tes-nama { font-weight: 800; color: var(--hijau-tua); font-size: .95rem; }
+    @media (prefers-color-scheme: dark) { .tes-nama { color: #bfe0c5; } }
+    .tes-komentar { font-size: .93rem; color: var(--redup); line-height: 1.5; flex: 1; }
+    .tes-tanggal { font-size: .8rem; color: #93a896; align-self: flex-end; margin-top: auto; }
+    .kosong-tes { text-align: center; color: var(--redup); font-style: italic; padding: 40px 0; }
+
+    /* ---------- Share ---------- */
+    .share-group { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .btn-share { flex: 1; min-width: 70px; padding: 8px 10px; border: 1px solid var(--garis);
+      border-radius: var(--radius-kecil); background: var(--kartu); color: var(--tinta);
+      font-size: .8rem; font-weight: 700; cursor: pointer; display: flex;
+      align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; }
+    .btn-share:hover { background: var(--krem-2); border-color: var(--emas); color: var(--emas); }
+    .btn-share.whatsapp { border-color: #25d366; color: #25d366; }
+    .btn-share.whatsapp:hover { background: #25d366; color: #fff; }
+    .btn-share.instagram { border-color: #e4405f; color: #e4405f; }
+    .btn-share.instagram:hover { background: #e4405f; color: #fff; }
+    .btn-share.facebook { border-color: #3b5998; color: #3b5998; }
+    .btn-share.facebook:hover { background: #3b5998; color: #fff; }
+
     /* ---------- Footer ---------- */
     footer {
       background: var(--hijau-pekat);
@@ -1148,6 +1198,11 @@
               favorit, dan menikmati hidangan khas desa bersama keluarga.
             </p>
             <span class="harga">Rp 75.000 / orang</span>
+            <div class="share-group">
+              <button class="btn-share whatsapp" onclick="sharePaket('whatsapp', 'Paket Santai Keluarga')">WA</button>
+              <button class="btn-share instagram" onclick="sharePaket('instagram', 'Paket Santai Keluarga')">IG</button>
+              <button class="btn-share facebook" onclick="sharePaket('facebook', 'Paket Santai Keluarga')">FB</button>
+            </div>
           </div>
         </article>
 
@@ -1162,6 +1217,11 @@
               terbit di atas hamparan sawah dan kabut Gunung Ciremai.
             </p>
             <span class="harga">Rp 120.000 / orang</span>
+            <div class="share-group">
+              <button class="btn-share whatsapp" onclick="sharePaket('whatsapp', 'Paket Sunrise Trekking')">WA</button>
+              <button class="btn-share instagram" onclick="sharePaket('instagram', 'Paket Sunrise Trekking')">IG</button>
+              <button class="btn-share facebook" onclick="sharePaket('facebook', 'Paket Sunrise Trekking')">FB</button>
+            </div>
           </div>
         </article>
 
@@ -1176,6 +1236,11 @@
               kuliner khas Majalengka di akhir perjalanan.
             </p>
             <span class="harga">Rp 150.000 / orang</span>
+            <div class="share-group">
+              <button class="btn-share whatsapp" onclick="sharePaket('whatsapp', 'Paket Fotografi &amp; Kuliner')">WA</button>
+              <button class="btn-share instagram" onclick="sharePaket('instagram', 'Paket Fotografi &amp; Kuliner')">IG</button>
+              <button class="btn-share facebook" onclick="sharePaket('facebook', 'Paket Fotografi &amp; Kuliner')">FB</button>
+            </div>
           </div>
         </article>
       </div>
@@ -1217,6 +1282,37 @@
           <div class="summary-item"><span>Jumlah Orang</span><span id="summaryOrang">-</span></div>
           <div class="summary-total"><span>Total Bayar</span><span id="summaryTotal">Rp 0</span></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== Testimoni ===== -->
+    <section class="blok wadah" id="testimoni">
+      <h2>Testimoni Pengunjung</h2>
+      <div class="testimoni-form">
+        <h3>Beri Testimoni</h3>
+        <div class="form-group">
+          <label for="tesNama">Nama</label>
+          <input type="text" id="tesNama" placeholder="Masukkan nama kamu">
+        </div>
+        <div class="form-group">
+          <label>Rating</label>
+          <div class="bintang" id="bintangRating">
+            <span data-val="1">&#9733;</span>
+            <span data-val="2">&#9733;</span>
+            <span data-val="3">&#9733;</span>
+            <span data-val="4">&#9733;</span>
+            <span data-val="5">&#9733;</span>
+          </div>
+          <input type="hidden" id="tesBintang" value="5">
+        </div>
+        <div class="form-group">
+          <label for="tesKomentar">Komentar</label>
+          <textarea id="tesKomentar" placeholder="Ceritakan pengalamanmu di Terasering Panyaweuyan..."></textarea>
+        </div>
+        <button class="btn-simpan-tes" id="btnSimpanTes">Simpan Testimoni</button>
+      </div>
+      <div class="testimoni-grid" id="daftarTestimoni">
+        <!-- Testimoni akan ditampilkan di sini -->
       </div>
     </section>
 
@@ -1502,6 +1598,104 @@
             });
           });
         }
+      })();
+      /* ---- Testimoni ---- */
+      (function testimoni() {
+        var form = document.getElementById('tesNama');
+        var bintangEl = document.getElementById('bintangRating');
+        var bintangInput = document.getElementById('tesBintang');
+        var komentarEl = document.getElementById('tesKomentar');
+        var simpanBtn = document.getElementById('btnSimpanTes');
+        var gridEl = document.getElementById('daftarTestimoni');
+        if (!form || !bintangEl || !gridEl) return;
+
+        var nilaiBintang = 5;
+        bintangEl.querySelectorAll('span').forEach(function (s) {
+          s.addEventListener('click', function () {
+            nilaiBintang = parseInt(s.getAttribute('data-val'), 10);
+            bintangInput.value = nilaiBintang;
+            bintangEl.querySelectorAll('span').forEach(function (st, i) {
+              st.classList.toggle('aktif', i < nilaiBintang);
+            });
+          });
+        });
+
+        function muatTestimoni() {
+          var data = JSON.parse(localStorage.getItem('testimoni') || '[]');
+          gridEl.innerHTML = '';
+          if (data.length === 0) {
+            gridEl.innerHTML = '<p class="kosong-tes">Belum ada testimoni. Jadilah yang pertama!</p>';
+            return;
+          }
+          data.slice().reverse().forEach(function (t) {
+            var bintangHtml = '';
+            for (var i = 1; i <= 5; i++) {
+              bintangHtml += '<span>' + (i <= t.rating ? '&#9733;' : '&#9734;') + '</span>';
+            }
+            var kartu = document.createElement('div');
+            kartu.className = 'kartu-testimoni';
+            kartu.innerHTML =
+              '<div class="tes-bintang">' + bintangHtml + '</div>' +
+              '<div class="tes-nama">' + escapeHtml(t.nama) + '</div>' +
+              '<div class="tes-komentar">' + escapeHtml(t.komentar) + '</div>' +
+              '<div class="tes-tanggal">' + t.tanggal + '</div>';
+            gridEl.appendChild(kartu);
+          });
+        }
+
+        function escapeHtml(teks) {
+          var div = document.createElement('div');
+          div.textContent = teks;
+          return div.innerHTML;
+        }
+
+        simpanBtn.addEventListener('click', function () {
+          var nama = form.value.trim();
+          var komentar = komentarEl.value.trim();
+          if (!nama || !komentar) {
+            alert('Nama dan komentar harus diisi.');
+            return;
+          }
+          var data = JSON.parse(localStorage.getItem('testimoni') || '[]');
+          data.push({
+            nama: nama,
+            rating: nilaiBintang,
+            komentar: komentar,
+            tanggal: new Date().toLocaleDateString('id-ID')
+          });
+          localStorage.setItem('testimoni', JSON.stringify(data));
+          form.value = '';
+          komentarEl.value = '';
+          nilaiBintang = 5;
+          bintangInput.value = 5;
+          bintangEl.querySelectorAll('span').forEach(function (st, i) {
+            st.classList.toggle('aktif', i < 5);
+          });
+          muatTestimoni();
+        });
+
+        muatTestimoni();
+      })();
+      /* ---- Share Paket ---- */
+      (function share() {
+        window.sharePaket = function (platform, paket) {
+          var teks = 'Saya tertarik paket ' + paket + ' di Terasering Panyaweuyan, Majalengka!';
+          var url = location.href;
+          if (navigator.share) {
+            navigator.share({ title: 'Terasering Panyaweuyan', text: teks, url: url }).catch(function () { });
+            return;
+          }
+          if (platform === 'whatsapp') {
+            var waUrl = 'https://wa.me/?text=' + encodeURIComponent(teks + ' ' + url);
+            window.open(waUrl, '_blank');
+          } else if (platform === 'instagram') {
+            var igUrl = 'https://www.instagram.com/';
+            window.open(igUrl, '_blank');
+          } else if (platform === 'facebook') {
+            var fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+            window.open(fbUrl, '_blank');
+          }
+        };
       })();
     })();
 
