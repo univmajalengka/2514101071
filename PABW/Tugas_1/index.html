@@ -757,55 +757,7 @@
       }
     }
 
-    /* ---- Loading screen ---- */
-    #loading-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: var(--hijau-pekat);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      transition: opacity 0.6s ease;
-    }
 
-    #loading-screen.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .loader {
-      width: 48px;
-      height: 48px;
-      border: 4px solid rgba(217, 164, 65, .3);
-      border-top-color: var(--emas);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin-bottom: 16px;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    #loading-bar {
-      width: 320px;
-      height: 6px;
-      background: rgba(255, 255, 255, .2);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    #loading-bar-fill {
-      width: 0%;
-      height: 100%;
-      background: var(--emas);
-      transition: width 0.3s ease;
-    }
 
     /* ---- Dark mode toggle + back-to-top ---- */
     #themeToggle {
@@ -1316,15 +1268,6 @@
     <div class="lb-kap" id="lbKap"></div>
   </div>
 
-  <div id="loading-screen">
-    <div class="loader"></div>
-    <div style="font-weight:700; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px;">Terasering
-      Panyaweuyan</div>
-    <div id="loading-bar">
-      <div id="loading-bar-fill"></div>
-    </div>
-    <p style="margin-top:12px; font-size:.85rem; color:rgba(255,255,255,.7);">Memuat pesona wisata...</p>
-  </div>
 
   <button id="themeToggle" aria-label="Ubah tema gelap/terang">&#x1F319;</button>
   <button id="backToTop" aria-label="Kembali ke atas">&#x2B06;</button>
@@ -1444,26 +1387,6 @@
         targets.forEach(function (t) { amati.observe(t); });
       }
 
-      /* ---- Loading screen ---- */
-      (function loadingScreen() {
-        try {
-          var screen = document.getElementById('loading-screen');
-          var fill = document.getElementById('loading-bar-fill');
-          if (!screen || !fill) return;
-          var hidden = false;
-          function hide() {
-            if (!hidden) {
-              hidden = true;
-              screen.classList.add('hidden');
-              setTimeout(function () { screen.style.display = 'none'; }, 600);
-            }
-          }
-          setTimeout(hide, 1000);
-        } catch (e) {
-          var s = document.getElementById('loading-screen');
-          if (s) { s.classList.add('hidden'); s.style.display = 'none'; }
-        }
-      })();
       /* ---- Dark mode toggle ---- */
       (function themeToggle() {
         var btn = document.getElementById('themeToggle');
