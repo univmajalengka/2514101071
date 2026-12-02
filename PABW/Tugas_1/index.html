@@ -1450,29 +1450,18 @@
           var screen = document.getElementById('loading-screen');
           var fill = document.getElementById('loading-bar-fill');
           if (!screen || !fill) return;
-          var timed = false;
+          var hidden = false;
           function hide() {
-            if (!timed) {
-              timed = true;
+            if (!hidden) {
+              hidden = true;
               screen.classList.add('hidden');
+              setTimeout(function () { screen.style.display = 'none'; }, 600);
             }
           }
-          if (document.readyState === 'complete' || document.readyState === 'interactive') {
-            setTimeout(hide, 100);
-          } else {
-            window.addEventListener('load', hide);
-          }
-          setTimeout(hide, 2500);
-          var p = 0;
-          var iv = setInterval(function () {
-            p += Math.random() * 30;
-            if (p > 100) p = 100;
-            fill.style.width = p + '%';
-            if (p === 100) clearInterval(iv);
-          }, 200);
+          setTimeout(hide, 1000);
         } catch (e) {
           var s = document.getElementById('loading-screen');
-          if (s) s.classList.add('hidden');
+          if (s) { s.classList.add('hidden'); s.style.display = 'none'; }
         }
       })();
       /* ---- Dark mode toggle ---- */
