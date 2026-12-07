@@ -6,3 +6,4 @@ Daftar tugas mata kuliah Pengembangan Aplikasi Berbasis Web (PABW).
 
 - [Tugas 1](./Tugas_1/) — Algoritma dan Flowchart
 - [Tugas 2](./Tugas_2/) — Program Hitung Diskon (PHP & Python)
+- [Tugas 3](./Tugas_3/) — Menangani Error di Aplikasi Pendaftaran Siswa
