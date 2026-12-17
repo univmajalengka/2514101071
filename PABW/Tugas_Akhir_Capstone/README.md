@@ -2,6 +2,12 @@
 
 Aplikasi web sederhana berbasis PHP dan MariaDB/MySQL untuk mengelola data paket wisata dan pemesanan paket wisata di Terasering Panyaweuyan, Majalengka.
 
+## Hosting
+
+- Pemilik: **Aulia Rahman** (NPM 2514101071)
+- URL: <https://auliarahman-panyaweuyan.infinityfreeapp.com/index.php>
+- Hosting: InfinityFree
+
 ## Fitur
 
 1. **Halaman Beranda** — hero slideshow, navigasi menu aplikasi, dan daftar paket wisata berisi gambar, deskripsi, tombol tonton video lokal, serta tautan YouTube.
