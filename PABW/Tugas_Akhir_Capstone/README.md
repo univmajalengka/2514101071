@@ -21,7 +21,9 @@ Aplikasi web sederhana berbasis PHP dan MariaDB/MySQL untuk mengelola data paket
 | `hapus-pesanan.php` | Proses hapus pesanan |
 | `koneksi.php` | Koneksi database MariaDB/MySQL |
 | `fungsi.php` | Fungsi bantu: format rupiah, perhitungan harga, ambil paket |
-| `database.sql` | Script pembuatan database, tabel, dan data awal paket wisata |
+| `database.sql` | Script pembuatan database, tabel, dan data awal (untuk lokal) |
+| `database_hosting.sql` | Script tabel + data awal untuk diimport via phpMyAdmin hosting |
+| `config.contoh.php` | Template konfigurasi database hosting (salin jadi `config.local.php`) |
 | `partials/header.php` | Header dan navigasi bersama |
 | `partials/footer.php` | Footer, tombol tema, dan modal video |
 | `assets/style.css` | Stylesheet tema Terasering Panyaweuyan |
@@ -62,3 +64,17 @@ Contoh: 2 hari, 2 peserta, penginapan + transportasi → harga paket Rp 2.200.00
 4. Buka `http://127.0.0.1:8080/index.php` di browser.
 
 > Pastikan ekstensi `mysqli` aktif dan MariaDB/MySQL berjalan.
+
+## Deploy ke Hosting (InfinityFree / cPanel)
+
+1. Buat akun hosting dan subdomain di InfinityFree (atau hosting PHP + MySQL lain).
+2. Di control panel, buka menu **MySQL Databases**, buat database baru (mis. `wisata_panyaweuyan`), catat:
+   - MySQL Host (mis. `sqlXXX.infinityfree.com`)
+   - Database Name (mis. `if0_XXXXXXX_wisata_panyaweuyan`)
+   - Database User dan Password
+3. Buka **phpMyAdmin** untuk database tersebut, lalu import `database_hosting.sql`.
+4. Salin `config.contoh.php` menjadi `config.local.php`, lalu isi dengan data MySQL Host, Database Name, User, dan Password dari langkah 2.
+5. Upload seluruh isi folder `Tugas_Akhir_Capstone` ke folder `htdocs/` di hosting (via File Manager atau FTP).
+6. Buka domain/subdomain hosting, misalnya `https://namasubdomain.infinityfreeapp.com/index.php`.
+
+> `config.local.php` sudah tercantum di `.gitignore` — jangan commit password database ke GitHub.
